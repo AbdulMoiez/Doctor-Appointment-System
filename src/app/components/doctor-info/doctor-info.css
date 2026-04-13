@@ -1,0 +1,187 @@
+:host {
+    display: block;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+.profile-card {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.doctor-photo {
+    object-fit: cover;
+    aspect-ratio: 1/1;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.custom-available-tag :host ::ng-deep .p-tag {
+    background: #e6fffa;
+    color: #319795;
+    font-weight: 700;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.speciality-badge {
+    background: #f1f5f9;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #475569;
+    font-weight: 600;
+    border: 1px solid #e2e8f0;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background-color: #3b82f6;
+    border-radius: 50%;
+}
+
+.detail-icon-bg {
+    width: 32px;
+    height: 32px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.success-bg {
+    background: #f0fdf4;
+    border-color: #dcfce7;
+}
+
+.divider-horizontal {
+    height: 1px;
+    background: linear-gradient(to right, #f1f5f9, #e2e8f0, #f1f5f9);
+}
+
+.stat-icon-bg {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.9rem;
+}
+
+.custom-book-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border: none;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
+}
+
+.custom-book-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+}
+
+/* Tabs */
+.tab-btn {
+    border: 1px solid transparent;
+    cursor: pointer;
+    background: transparent;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.active-tab {
+    background-color: #3b82f6;
+    color: white;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+}
+
+.inactive-tab {
+    background-color: white;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.inactive-tab:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* Experience Cards */
+.experience-card {
+    transition: all 0.2s ease-in-out;
+}
+
+.shadow-hover:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+}
+
+.hospital-logo {
+    object-fit: contain;
+    background: white;
+    padding: 0.25rem;
+}
+
+.dot-separator {
+    width: 4px;
+    height: 4px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+}
+
+/* Scrollbar for tabs on mobile */
+.tabs-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+.tabs-container::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+/* Footer One Line Layout */
+.footer-line-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 1.5rem;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+@media (max-width: 1400px) {
+    .footer-line-container {
+        flex-wrap: wrap;
+    }
+}
+
+.stats-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-grow: 1;
+}
+
+.price-booking-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-shrink: 0;
+}
+
+.white-space-nowrap {
+    white-space: nowrap;
+}
+
+.custom-book-btn {
+    background-color: #10b981 !important;
+    border-color: #10b981 !important;
+    color: white !important;
+    white-space: nowrap;
+    font-size: 0.9rem !important;
+}
+

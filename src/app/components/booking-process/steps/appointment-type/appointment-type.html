@@ -1,0 +1,67 @@
+<div class="step-container">
+  <!-- Small Doctor Card -->
+  <div class="doctor-mini-card p-3 border-round-xl bg-white border-1 border-gray-100 flex align-items-center mb-4">
+    <img [src]="doctor.photo" alt="Doctor" class="avatar border-circle h-4rem w-4rem mr-3 border-2 border-primary-100">
+    <div class="flex-grow-1">
+      <h3 class="m-0 text-900">{{ doctor.name }}</h3>
+      <p class="m-1 text-primary-600 font-semibold text-sm">{{ doctor.speciality }}</p>
+      <p class="m-0 text-500 text-xs flex align-items-center">
+        <i class="pi pi-map-marker mr-1"></i> {{ doctor.location }}
+      </p>
+    </div>
+  </div>
+
+  <div class="main-selection-card p-4 border-round-xl bg-white border-1 border-gray-100">
+    <!-- Select Appointment Type -->
+    <h4 class="text-900 mb-3 mt-0">Select Appointment Type</h4>
+    <div class="grid mb-4">
+      @for (type of appointmentTypes; track type.id) {
+      <div class="col-6 md:col">
+        <div
+          class="type-card p-3 border-round-lg border-1 flex flex-column align-items-center justify-content-center cursor-pointer transition-all transition-duration-200"
+          [class.active-type]="type.active" [class.border-gray-200]="!type.active" (click)="selectType(type)" pRipple>
+          <div class="icon-circle flex align-items-center justify-content-center mb-2">
+            <i [class]="type.icon"></i>
+          </div>
+          <span class="text-sm font-bold" [class.text-primary]="type.active" [class.text-600]="!type.active">{{
+            type.label }}</span>
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- Select Clinics -->
+    <h4 class="text-900 mb-3">Select Clinics</h4>
+    <div class="flex flex-column gap-3 mb-4">
+      @for (clinic of clinics; track clinic.name) {
+      <div class="clinic-card p-3 border-round-xl border-1 flex align-items-center cursor-pointer transition-all"
+        [class.active-clinic]="clinic.active" [class.border-gray-100]="!clinic.active" (click)="selectClinic(clinic)"
+        pRipple>
+        <img [src]="clinic.logo" class="h-3rem w-3rem border-circle mr-3 bg-gray-50 p-1">
+        <div class="flex-grow-1">
+          <div class="flex justify-content-between align-items-center">
+            <h5 class="m-0 text-800">{{ clinic.name }}</h5>
+            <!-- <span class="text-xs font-semibold text-500 flex align-items-center">
+                <span class="dot-blue mr-2"></span> {{ clinic.distance }}
+              </span> -->
+          </div>
+          <p class="m-0 text-500 text-xs mt-1">{{ clinic.address }}</p>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="flex justify-content-between align-items-center mt-4 pt-3">
+    <button (click)="onBack.emit()"
+      class="back-btn flex align-items-center gap-2 px-4 py-2 border-round-3xl border-none text-white font-bold cursor-pointer">
+      <i class="pi pi-chevron-left"></i> Back
+    </button>
+
+    <button (click)="onNext.emit()"
+      class="next-btn flex align-items-center gap-3 px-4 py-2 border-round-3xl border-none text-white font-bold cursor-pointer">
+      Select Date & Time <i class="pi pi-chevron-right"></i>
+    </button>
+  </div>
+</div>

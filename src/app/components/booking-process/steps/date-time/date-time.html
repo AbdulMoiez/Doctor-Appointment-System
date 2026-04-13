@@ -1,0 +1,88 @@
+<div class="step-container">
+  <!-- Small Doctor Card with Rating -->
+  <div class="doctor-mini-card p-3 border-round-xl bg-white border-1 border-gray-100 flex align-items-center mb-3">
+    <img [src]="doctor.photo" alt="Doctor" class="avatar border-circle h-4rem w-4rem mr-3 border-2 border-primary-100">
+    <div class="flex-grow-1">
+      <div class="flex align-items-center gap-2">
+        <h3 class="m-0 text-900">{{ doctor.name }}</h3>
+        <span class="rating-badge flex align-items-center gap-1 px-2 py-1 border-round-md">
+          <i class="pi pi-star-fill text-xs"></i> {{ doctor.rating }}
+        </span>
+      </div>
+      <p class="m-1 text-primary-600 font-semibold text-sm">{{ doctor.speciality }}</p>
+      <p class="m-0 text-500 text-xs flex align-items-center">
+        <i class="pi pi-map-marker mr-1"></i> {{ doctor.location }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Booking Info Summary -->
+  <div class="booking-summary-card p-3 border-round-xl bg-white border-1 border-gray-100 mb-4">
+    <h4 class="mt-0 mb-3 text-900">Booking Info</h4>
+    <div class="grid">
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Service</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.service }}</span>
+      </div>
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Service</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.additionalService }}</span>
+      </div>
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Date & Time</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.dateTime }}</span>
+      </div>
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Appointment type</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.appointmentType }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="calendar-slots-container grid">
+    <!-- Calendar Section -->
+    <div class="col-12 lg:col-6">
+      <div class="calendar-card p-3 border-round-xl bg-white border-1 border-gray-100 h-full">
+        <p-datepicker [(ngModel)]="selectedDate" [inline]="true" class="custom-calendar-inline" (onSelect)="loadSlots()"></p-datepicker>
+      </div>
+    </div>
+
+    <!-- Time Slots Section -->
+    <div class="col-12 lg:col-6">
+      <div class="slots-card p-4 border-round-xl bg-white border-1 border-gray-100 h-full">
+        <h5 class="text-900 mt-0 mb-4">Available Time Slots</h5>
+        <div class="grid gap-3">
+          @for (slot of timeSlots; track slot) {
+            <div class="col flex-1">
+              <div class="time-slot px-4 py-3 border-round-xl text-sm font-bold text-center cursor-pointer transition-all transition-duration-200"
+                   [class.active-slot]="selectedTime === slot"
+                   [class.inactive-slot]="selectedTime !== slot && slot !== '-'"
+                   [class.disabled-slot]="slot === '-'"
+                   (click)="selectTime(slot)">
+                {{ slot }}
+              </div>
+            </div>
+          } @empty {
+            <div class="col-12 text-center p-5 text-500">
+              <i class="pi pi-calendar-times text-4xl mb-3 block"></i>
+              No available slots for this date.
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="flex justify-content-between align-items-center mt-4 pt-3">
+    <button (click)="onBack.emit()" 
+            class="back-btn flex align-items-center gap-2 px-4 py-2 border-round-3xl border-none text-white font-bold cursor-pointer">
+      <i class="pi pi-chevron-left"></i> Back
+    </button>
+    
+    <button (click)="onNext.emit()" 
+            class="next-btn flex align-items-center gap-3 px-4 py-2 border-round-3xl border-none text-white font-bold cursor-pointer">
+      Add Basic Information <i class="pi pi-chevron-right"></i>
+    </button>
+  </div>
+</div>

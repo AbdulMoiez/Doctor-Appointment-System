@@ -1,0 +1,98 @@
+<div class="step-container">
+  <!-- Small Doctor Card -->
+  <div class="doctor-mini-card p-3 border-round-xl bg-white border-1 border-gray-100 flex align-items-center mb-3">
+    <img [src]="doctor.photo" alt="Doctor" class="avatar border-circle h-4rem w-4rem mr-3 border-2 border-primary-100">
+    <div class="flex-grow-1">
+      <div class="flex align-items-center gap-2">
+        <h3 class="m-0 text-900">{{ doctor.name }}</h3>
+        <span class="rating-badge flex align-items-center gap-1 px-2 py-1 border-round-md">
+          <i class="pi pi-star-fill text-xs"></i> {{ doctor.rating }}
+        </span>
+      </div>
+      <p class="m-1 text-primary-600 font-semibold text-sm">{{ doctor.speciality }}</p>
+      <p class="m-0 text-500 text-xs flex align-items-center">
+        <i class="pi pi-map-marker mr-1"></i> {{ doctor.location }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Booking Info Summary -->
+  <div class="booking-summary-card p-3 border-round-xl bg-white border-1 border-gray-100 mb-4">
+    <h4 class="mt-0 mb-3 text-900">Booking Info</h4>
+    <div class="grid">
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Service</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.service }}</span>
+      </div>
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Service</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.additionalService }}</span>
+      </div>
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Date & Time</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.dateTime }}</span>
+      </div>
+      <div class="col-6 md:col-3">
+        <label class="text-500 text-xs font-bold block mb-1">Appointment type</label>
+        <span class="text-700 text-sm font-semibold">{{ bookingInfo.appointmentType }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Section -->
+  <div class="form-card p-4 border-round-xl bg-white border-1 border-gray-100">
+    <div class="grid">
+      <div class="col-12 md:col-4">
+        <label class="text-700 text-sm font-bold block mb-2">First Name</label>
+        <input type="text" pInputText class="w-full border-round-md" placeholder="Enter first name" [(ngModel)]="formData.firstName">
+      </div>
+      <div class="col-12 md:col-4">
+        <label class="text-700 text-sm font-bold block mb-2">Last Name</label>
+        <input type="text" pInputText class="w-full border-round-md" placeholder="Enter last name" [(ngModel)]="formData.lastName">
+      </div>
+      <div class="col-12 md:col-4">
+        <label class="text-700 text-sm font-bold block mb-2">Phone Number</label>
+        <input type="text" pInputText class="w-full border-round-md" placeholder="Enter phone number" [(ngModel)]="formData.phone">
+      </div>
+
+      <div class="col-12 md:col-4">
+        <label class="text-700 text-sm font-bold block mb-2">Email Address</label>
+        <input type="email" pInputText class="w-full border-round-md" placeholder="Enter email address" [(ngModel)]="formData.email">
+      </div>
+      <div class="col-12 md:col-4">
+        <label class="text-700 text-sm font-bold block mb-2">Select Patient</label>
+        <p-select [options]="patients" [(ngModel)]="formData.patient" optionLabel="label" optionValue="value" class="w-full custom-dropdown"></p-select>
+      </div>
+      <div class="col-12 md:col-4">
+        <label class="text-700 text-sm font-bold block mb-2">Symptoms</label>
+        <input type="text" pInputText class="w-full border-round-md" placeholder="Enter symptoms" [(ngModel)]="formData.symptoms">
+      </div>
+
+      <div class="col-12">
+        <label class="text-700 text-sm font-bold block mb-2">Attachment</label>
+        <div class="file-upload-wrapper border-1 border-gray-200 border-round-md p-2 flex align-items-center bg-gray-50">
+          <p-fileUpload mode="basic" chooseLabel="Choose File" styleClass="p-button-secondary p-button-sm"></p-fileUpload>
+          <span class="text-500 text-xs ml-3">No file chosen</span>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label class="text-700 text-sm font-bold block mb-2">Reason for Visit</label>
+        <textarea pTextarea [rows]="4" class="w-full border-round-md" placeholder="Describe the reason for your visit" [(ngModel)]="formData.reason"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="flex justify-content-between align-items-center mt-4 pt-3">
+    <button (click)="onBack.emit()" 
+            class="back-btn flex align-items-center gap-2 px-4 py-2 border-round-3xl border-none text-white font-bold cursor-pointer">
+      <i class="pi pi-chevron-left"></i> Back
+    </button>
+    
+    <button (click)="onNext.emit()" 
+            class="next-btn flex align-items-center gap-3 px-4 py-2 border-round-3xl border-none text-white font-bold cursor-pointer">
+      Select Payment <i class="pi pi-chevron-right"></i>
+    </button>
+  </div>
+</div>

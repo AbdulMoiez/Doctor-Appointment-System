@@ -1,0 +1,153 @@
+<div class="doctor-profile-container p-4">
+  <!-- Header Info Card -->
+  <div class="profile-card p-4 border-round-xl shadow-1 bg-white mb-4">
+    <div class="grid">
+      <!-- Doctor Photo -->
+      <div class="col-12 md:col-3 lg:col-2 flex justify-content-center md:justify-content-start">
+        <div class="doctor-photo-wrapper relative">
+          <img src="assets/images/doctor.png" alt="Doctor" class="doctor-photo border-round-lg w-full">
+        </div>
+      </div>
+
+      <!-- Doctor Info Content -->
+      <div class="col-12 md:col-9 lg:col-10">
+        <div class="flex flex-column h-full">
+          <div class="flex justify-content-between align-items-start mb-2">
+            <div>
+              <div class="flex align-items-center gap-2 mb-1">
+                <p-tag value="Available" severity="success" class="custom-available-tag"></p-tag>
+              </div>
+              <h1 class="text-2xl font-bold m-0 flex align-items-center gap-2">
+                {{ doctor.name }}
+                @if (doctor.verified) {
+                <i class="pi pi-verified text-green-500 text-xl"></i>
+                }
+                <span class="speciality-badge flex align-items-center">
+                  <span class="dot mr-2"></span>
+                  {{ doctor.speciality }}
+                </span>
+              </h1>
+              <p class="text-600 font-medium my-2">{{ doctor.qualification }}</p>
+              <p class="text-500 text-sm m-0">
+                Speaks : <span class="text-700 font-medium">{{ doctor.languages.join(', ') }}</span>
+              </p>
+              <p class="text-500 text-sm mt-2 flex align-items-center gap-2">
+                <i class="pi pi-map-marker text-primary"></i>
+                {{ doctor.location }}
+                <a href="#" class="text-primary no-underline font-bold text-xs ml-2">( View Location )</a>
+              </p>
+            </div>
+
+            <!-- Side Info Icons -->
+            <div class="hidden lg:flex flex-column gap-3">
+              @for (item of doctor.details; track $index) {
+              <div class="flex align-items-center gap-2">
+                <div class="detail-icon-bg flex align-items-center justify-content-center border-circle"
+                  [class.success-bg]="item.success">
+                  <i [class]="item.icon" [class.text-green-500]="item.success"></i>
+                </div>
+                <span class="text-600 text-sm font-medium" [class.text-700]="item.success">{{ item.label }}</span>
+                @if (item.success) {
+                <i class="pi pi-check-circle text-green-500"></i>
+                }
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-horizontal my-3"></div>
+
+    <!-- Bottom Footer of Card: One Line Layout (Full Width) -->
+    <div class="footer-line-container">
+      <!-- Stats Group -->
+      <div class="stats-group">
+        @for (stat of doctor.stats; track $index) {
+        <div class="flex align-items-center gap-2">
+          <div class="stat-icon-bg flex align-items-center justify-content-center border-round-md"
+            [style.background]="stat.bgColor">
+            <i [class]="stat.icon" [style.color]="stat.color"></i>
+          </div>
+          <span class="text-600 text-sm font-semibold white-space-nowrap">{{ stat.label }}</span>
+        </div>
+        }
+      </div>
+
+      <!-- Price and Button Group -->
+      <div class="price-booking-group">
+        <div class="white-space-nowrap">
+          <span class="text-500 text-sm">Price : </span>
+          <span class="text-900 font-bold">{{ doctor.price }}</span>
+          <span class="text-500 text-xs"> for a Session</span>
+        </div>
+        <p-button label="Book" styleClass="p-button-rounded custom-book-btn px-4 py-2 font-bold"
+          (click)="onBook.emit()"></p-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs Section -->
+  <div class="tabs-container flex gap-2 mb-4 overflow-x-auto pb-2">
+    @for (tab of tabs; track tab) {
+    <button (click)="setActiveTab(tab)"
+      class="tab-btn px-4 py-2 border-round-md font-semibold transition-colors transition-duration-200"
+      [class.active-tab]="activeTab === tab" [class.inactive-tab]="activeTab !== tab">
+      {{ tab }}
+    </button>
+    }
+  </div>
+
+  <!-- Tab Content -->
+  <div class="tab-content">
+    @if (activeTab === 'Doctor Bio') {
+    <div class="fadein-animation">
+      <h3 class="text-xl font-bold mb-3">Doctor Bio</h3>
+      <p class="text-700 line-height-3 mb-2">
+        "Highly motivated and experienced doctor with a passion for providing excellent care to patients. Experienced in
+        a wide variety of medical settings, with particular expertise in diagnostics, primary care and emergency
+        medicine. Skilled in using the latest technology to streamline patient care. Committed to delivering
+        compassionate, personalized care to each and every patient."
+      </p>
+      <a href="javascript:void(0)" class="text-primary no-underline font-bold flex align-items-center gap-1">
+        See More <i class="pi pi-chevron-down text-xs"></i>
+      </a>
+    </div>
+    }
+
+    <!-- Practice Experience Section -->
+    @if (activeTab === 'Experience') {
+    <div class="mt-2 fadein-animation">
+      <h3 class="text-xl font-bold mb-4">Practice Experience</h3>
+
+      <div class="grid flex-column gap-3">
+        @for (exp of doctor.experience; track exp.hospital) {
+        <div class="col-12 experience-card p-4 border-1 border-gray-200 border-round-xl bg-white shadow-hover">
+          <div class="flex gap-4">
+            <div class="hospital-logo-wrapper flex-shrink-0">
+              <img [src]="exp.logo" [alt]="exp.hospital"
+                class="hospital-logo border-1 border-gray-100 border-round-lg w-5rem h-5rem shadow-1">
+            </div>
+            <div class="flex-grow-1">
+              <h4 class="text-lg font-bold m-0">{{ exp.hospital }}</h4>
+              <div class="flex align-items-center gap-2 my-2">
+                <span class="text-600 font-semibold">{{ exp.speciality }}</span>
+                <span class="dot-separator"></span>
+                <span class="text-500">{{ exp.location }}</span>
+              </div>
+              <div class="flex align-items-center gap-2 text-500 text-sm mb-2 font-medium">
+                <span>{{ exp.period }}</span>
+                <span class="dot-separator"></span>
+                <span>{{ exp.duration }}</span>
+              </div>
+              <p class="text-600 m-0 text-sm line-height-3">{{ exp.description }}</p>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>

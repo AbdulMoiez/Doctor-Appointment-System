@@ -1,0 +1,25 @@
+<div class="booking-container p-4">
+  <div class="stepper-wrapper mb-5">
+    <p-steps [model]="items" [(activeIndex)]="activeIndex" [readonly]="false"></p-steps>
+  </div>
+
+  <div class="step-content">
+    @switch (activeIndex) {
+      @case (0) {
+        <app-appointment-type (onNext)="nextStep()" (onBack)="onBackToInfo.emit()"></app-appointment-type>
+      }
+      @case (1) {
+        <app-date-time (onNext)="nextStep()" (onBack)="prevStep()"></app-date-time>
+      }
+      @case (2) {
+        <app-basic-info (onNext)="nextStep()" (onBack)="prevStep()"></app-basic-info>
+      }
+      @case (3) {
+        <app-payment (onNext)="nextStep()" (onBack)="prevStep()"></app-payment>
+      }
+      @case (4) {
+        <app-confirmation (onNext)="goToStep(0)"></app-confirmation>
+      }
+    }
+  </div>
+</div>

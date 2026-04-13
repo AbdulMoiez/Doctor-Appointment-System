@@ -1,0 +1,70 @@
+.doctor-mini-card {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.avatar {
+    object-fit: cover;
+}
+
+.type-card {
+    height: 100px;
+    background: transparent;
+}
+
+.type-card:hover {
+    border-color: #3B82F6;
+    background-color: #f0f7ff;
+}
+
+.active-type {
+    border: 2px solid #3B82F6 !important;
+    background-color: #f0f7ff;
+}
+
+.icon-circle i {
+    font-size: 1.25rem;
+    color: #475569;
+}
+
+.active-type .icon-circle i {
+    color: #3B82F6;
+}
+
+.clinic-card {
+    background: white;
+}
+
+.clinic-card:hover {
+    border-color: #3B82F6;
+}
+
+.active-clinic {
+    border: 1px solid #3B82F6 !important;
+    background-color: #FCFDFF;
+}
+
+.dot-blue {
+    width: 6px;
+    height: 6px;
+    background-color: #3B82F6;
+    border-radius: 50%;
+}
+
+.back-btn {
+    background-color: #0F172A;
+    transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #1E293B;
+}
+
+.next-btn {
+    background: linear-gradient(90deg, #4F93FF 0%, #4FCFFF 100%);
+    box-shadow: 0 4px 15px rgba(79, 147, 255, 0.4);
+    transition: transform 0.2s;
+}
+
+.next-btn:hover {
+    transform: translateY(-2px);
+}

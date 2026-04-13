@@ -1,0 +1,98 @@
+<div class="step-container">
+  <div class="grid">
+    <!-- Left Column: Details -->
+    <div class="col-12 lg:col-8">
+      <div class="conf-card p-4 border-round-xl bg-white border-1 border-gray-100 mb-4 h-full">
+        <div class="flex align-items-center gap-3 mb-4">
+          <div class="check-circle flex align-items-center justify-content-center border-circle bg-green-50">
+            <i class="pi pi-check text-green-500 font-bold"></i>
+          </div>
+          <h2 class="text-2xl font-bold m-0">Booking Confirmed</h2>
+        </div>
+
+        <div class="divider mb-4"></div>
+
+        <div class="flex align-items-center gap-3 mb-4">
+          <img [src]="doctor.photo" class="h-4rem w-4rem border-circle">
+          <div>
+            <p class="m-0 text-700">Your Booking has been Confirmed with <span class="text-900 font-bold">{{ doctor.name }}</span> be on time before</p>
+            <p class="m-0 text-900 font-bold">15 Mins <span class="text-700 font-normal">From the appointment Time</span></p>
+          </div>
+        </div>
+
+        <div class="booking-info-box p-4 border-round-xl bg-gray-50 relative mb-4">
+          <button class="p-button-sm p-button-text reschedule-btn absolute top-0 right-0 m-3 p-button p-component">
+            <i class="pi pi-calendar-times mr-2"></i> Reschedule
+          </button>
+          
+          <h3 class="mt-0 mb-4 text-900">Booking Info</h3>
+          
+          <div class="grid">
+            <div class="col-6 mb-3">
+              <label class="text-500 text-xs font-bold block mb-1">Service</label>
+              <span class="text-700 font-bold">{{ booking.service }}</span>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="text-500 text-xs font-bold block mb-1">Additional Service</label>
+              <span class="text-700 font-bold">{{ booking.additionalService }}</span>
+            </div>
+            <div class="col-6">
+              <label class="text-500 text-xs font-bold block mb-1">Date & Time</label>
+              <span class="text-700 font-bold">{{ booking.dateTime }}</span>
+            </div>
+            <div class="col-6">
+              <label class="text-500 text-xs font-bold block mb-1">Appointment type</label>
+              <span class="text-700 font-bold">{{ booking.appointmentType }}</span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label class="text-500 text-xs font-bold block mb-1">Clinic Name & Location</label>
+            <div class="flex align-items-center gap-2">
+              <span class="text-700 font-bold">{{ booking.clinicName }} Path</span>
+              <a href="#" class="text-primary no-underline font-bold text-xs">{{ booking.location }}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="assistance-bar p-3 border-round-xl bg-gray-50 flex justify-content-between align-items-center">
+            <div>
+              <h4 class="m-0 text-900">Need Our Assistance</h4>
+              <p class="m-0 text-600 text-xs mt-1">Call us in case you face any Issue on Booking / Cancellation</p>
+            </div>
+            <button class="call-btn flex align-items-center gap-2 px-3 py-2 border-round-3xl border-none font-bold cursor-pointer">
+              <i class="pi pi-phone"></i> Call Us
+            </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Code -->
+    <div class="col-12 lg:col-4">
+      <div class="qr-card p-4 border-round-xl bg-white border-1 border-gray-100 flex flex-column align-items-center mb-4 h-full">
+        <label class="text-500 font-bold mb-3">Booking Number</label>
+        <div class="booking-id-tag px-4 py-2 border-round-lg text-green-600 font-bold border-1 border-green-200 bg-green-50 mb-4">
+          {{ booking.number }}
+        </div>
+
+        <img src="assets/images/qr_code.png" alt="QR Code" class="w-full max-w-15rem mb-4">
+
+        <p class="text-center text-500 text-sm mb-5 px-3">
+          Scan this QR Code to Download the details of Appointment
+        </p>
+
+        <button (click)="onNext.emit()" 
+                class="start-btn w-full flex align-items-center justify-content-center gap-2 px-4 py-3 border-round-3xl border-none text-white font-bold cursor-pointer mt-auto">
+          Start New Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer link -->
+  <div class="mt-4 flex">
+    <a href="#" class="text-500 no-underline font-bold flex align-items-center gap-2">
+      <i class="pi pi-chevron-left text-xs"></i> Back to Bookings
+    </a>
+  </div>
+</div>

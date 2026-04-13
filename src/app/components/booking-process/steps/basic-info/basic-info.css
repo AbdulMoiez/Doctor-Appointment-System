@@ -1,0 +1,38 @@
+.rating-badge {
+    background-color: #FEF3C7;
+    color: #D97706;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.booking-summary-card {
+    border-left: 4px solid #3B82F6;
+}
+
+.custom-dropdown ::ng-deep .p-dropdown {
+    width: 100%;
+}
+
+.back-btn {
+    background-color: #0F172A;
+}
+
+.next-btn {
+    background: linear-gradient(90deg, #4F93FF 0%, #4FCFFF 100%);
+    box-shadow: 0 4px 15px rgba(79, 147, 255, 0.4);
+}
+
+.file-upload-wrapper ::ng-deep .p-button {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    font-size: 0.75rem;
+}
+
+.file-upload-wrapper ::ng-deep .p-button:hover {
+    background: #cbd5e1;
+}
+
+textarea {
+    resize: none;
+}

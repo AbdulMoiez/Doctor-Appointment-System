@@ -1,0 +1,67 @@
+.rating-badge {
+    background-color: #FEF3C7;
+    color: #D97706;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.booking-summary-card {
+    border-left: 4px solid #3B82F6;
+}
+
+.time-slot {
+    min-width: 60px;
+    transition: all 0.2s;
+}
+
+.active-slot {
+    background-color: #4FB8FF;
+    color: white;
+    box-shadow: 0 4px 10px rgba(79, 184, 255, 0.3);
+}
+
+.inactive-slot {
+    background-color: #F1F5F9;
+    color: #64748B;
+}
+
+.inactive-slot:hover {
+    background-color: #E2E8F0;
+}
+
+.disabled-slot {
+    background-color: #F8FAFC;
+    color: #CBD5E1;
+    cursor: default;
+}
+
+.custom-calendar-inline ::ng-deep .p-calendar .p-datepicker {
+    border: none;
+    padding: 0;
+    width: 100%;
+}
+
+.custom-calendar-inline ::ng-deep .p-datepicker-header {
+    padding: 0.5rem 0;
+    margin-bottom: 1rem;
+}
+
+.custom-calendar-inline ::ng-deep .p-datepicker .p-datepicker-calendar td > span {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.custom-calendar-inline ::ng-deep .p-datepicker .p-datepicker-calendar td > span.p-highlight {
+    background: #3B82F6;
+}
+
+.back-btn {
+    background-color: #0F172A;
+}
+
+.next-btn {
+    background: linear-gradient(90deg, #4F93FF 0%, #4FCFFF 100%);
+    box-shadow: 0 4px 15px rgba(79, 147, 255, 0.4);
+}

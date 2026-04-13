@@ -1,0 +1,45 @@
+.check-circle {
+    width: 40px;
+    height: 40px;
+}
+
+.divider {
+    height: 1px;
+    background-color: #f1f5f9;
+}
+
+.reschedule-btn {
+    background-color: #EEF2FF;
+    color: #4338CA;
+    border: none;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.reschedule-btn:hover {
+    background-color: #E0E7FF;
+}
+
+.call-btn {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    transition: background 0.2s;
+}
+
+.call-btn:hover {
+    background-color: #f1f5f9;
+}
+
+.booking-id-tag {
+    letter-spacing: 1px;
+}
+
+.start-btn {
+    background: linear-gradient(90deg, #3B82F6 0%, #4FB8FF 100%);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.start-btn:hover {
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
